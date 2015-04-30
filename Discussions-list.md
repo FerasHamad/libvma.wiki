@@ -1,0 +1,1 @@
+This is our discussion list: http://groups.google.com/group/libvma-dev
