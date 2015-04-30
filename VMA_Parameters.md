@@ -9,7 +9,21 @@ Do not ignore any VMA errors/warnings as a result of changing VMA parameters! So
 
 
 **Follow the descriptions which fit your application:**
-
+* I only have offloaded traffic
+* Some of my traffic is not offloaded
+* I need to offloaded only specific traffic flows
+* My application is multithreaded
+* My application have thousands of sockets
+* Many connections from a single client to a server listen socket
+* My machine have several numa nodes
+* My application was written in Java
+* I need low memory usage
+* I need low CPU utilization
+* I want to extract VMA logs
+* I want to extract VMA statistics
+* Tuning IOMUX - epoll/select/poll
+* Tuning RX calls
+* General tricks
 
 ## I only have offloaded traffic ##
 
