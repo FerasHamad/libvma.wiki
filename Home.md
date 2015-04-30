@@ -7,7 +7,7 @@ Additional information and downloads on [VMA @ Mellanox.com](http://www.mellanox
 
 
 
-Download libvma also at [Wiki/Downloads](https://code.google.com/p/libvma/wiki/Downloads).
+Download libvma also at [Wiki/Downloads](Downloads).
 
 
 
