@@ -44,7 +44,7 @@ If the not offloaded traffic have high priority, set the following parameters to
 ## I need to offloaded only specific traffic flows ##
 
 You have several options to blacklist/whitelist traffic flows:
-  * Use [libvma.conf](VMA_Configuration_File.md) for specifing which traffic flows should be offloaded.
+  * Use [libvma.conf](VMA_Configuration_File) for specifing which traffic flows should be offloaded.
   * Use [VMA extra API](../blob/master/src/vma/vma_extra.h) - add\_conf\_rule() - for adding libvma.conf rules at run-time.
   * Use [VMA extra API](../blob/master/src/vma/vma_extra.h) - thread\_offload() - to specify for each thread if sockets should be created as offloaded sockets or not.
   * Use the environment variable **VMA\_OFFLOADED\_SOCKETS** to specify if sockets should be created as offloaded/not-offloaded by default. It is recommended to use this with thread\_offload() extra API.
