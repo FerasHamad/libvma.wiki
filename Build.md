@@ -1,7 +1,7 @@
 # Building and installing VMA #
 
 ## Prerequisites ##
-  1. MLNX\_OFED (Download the correct version [here](https://code.google.com/p/libvma/wiki/Downloads)) - install with --vma
+  1. MLNX\_OFED (Download the correct version [here](https://github.com/orkmellanox/libvma/wiki/Downloads)) - install with --vma
   1. Autoconf, Automake, libtool, unzip, patch, libnl-devel (standart RH6.4 release should come with everything required)
 
 Please look at the file [install.sh](https://github.com/orkmellanox/libvma/blob/master/install.sh) before building VMA.
@@ -52,4 +52,4 @@ These are part of Mellanox internal automation system, and will not work for you
 
 We do not support manual building of RPM/DEB packages.
 
-You can find the RPM & DEB packages for each version [here](https://code.google.com/p/libvma/wiki/Downloads).
+You can find the RPM & DEB packages for each version [here](https://github.com/orkmellanox/libvma/wiki/Downloads).
