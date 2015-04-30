@@ -9,7 +9,7 @@ Do not ignore any VMA errors/warnings as a result of changing VMA parameters! So
 
 
 **Follow the descriptions which fit your application:**
-* [I only have offloaded traffic](https://github.com/orkmellanox/libvma/wiki/VMA_Parameters#i-need-low-memory-usage#i-only-have-offloaded-traffic)
+* [I only have offloaded traffic](https://github.com/orkmellanox/libvma/wiki/VMA_Parameters#i-only-have-offloaded-traffic)
 * [Some of my traffic is not offloaded](https://github.com/orkmellanox/libvma/wiki/VMA_Parameters#some-of-my-traffic-is-not-offloaded)
 * [I need to offloaded only specific traffic flows](https://github.com/orkmellanox/libvma/wiki/VMA_Parameters#i-need-to-offloaded-only-specific-traffic-flows)
 * [My application is multithreaded](https://github.com/orkmellanox/libvma/wiki/VMA_Parameters#my-application-is-multithreaded)
