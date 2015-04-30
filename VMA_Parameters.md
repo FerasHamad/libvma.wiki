@@ -2,7 +2,7 @@
 
 This wiki page will help you choose the correct VMA parameters for your application.
 
-For the full list of VMA parameters, default values and explanations,  please see [README.txt](https://libvma.googlecode.com/git/README.txt).
+For the full list of VMA parameters, default values and explanations,  please see [README.txt](https://github.com/orkmellanox/libvma/blob/master/README.txt).
 
 
 Do not ignore any VMA errors/warnings as a result of changing VMA parameters! Some of your settings are probably problematic.
