@@ -1,10 +1,10 @@
 # Building and installing VMA #
 
 ## Prerequisites ##
-  1. MLNX\_OFED (Download the correct version [here](https://github.com/orkmellanox/libvma/wiki/Downloads)) - install with --vma
+  1. MLNX\_OFED (Download the correct version [here](Downloads)) - install with --vma
   1. Autoconf, Automake, libtool, unzip, patch, libnl-devel (standart RH6.4 release should come with everything required)
 
-Please look at the file [install.sh](https://github.com/orkmellanox/libvma/blob/master/install.sh) before building VMA.
+Please look at the file [install.sh](../blob/master/install.sh) before building VMA.
 You can either run `install.sh` or build manually as follow:
 
 ## Build ##
