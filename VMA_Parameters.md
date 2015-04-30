@@ -44,9 +44,9 @@ If the not offloaded traffic have high priority, set the following parameters to
 ## I need to offloaded only specific traffic flows ##
 
 You have several options to blacklist/whitelist traffic flows:
-  * Use [libvma.conf](https://code.google.com/p/libvma/wiki/VMA_Configuration_File) for specifing which traffic flows should be offloaded.
-  * Use [VMA extra API](https://code.google.com/p/libvma/source/browse/src/vma/vma_extra.h) - add\_conf\_rule() - for adding libvma.conf rules at run-time.
-  * Use [VMA extra API](https://code.google.com/p/libvma/source/browse/src/vma/vma_extra.h) - thread\_offload() - to specify for each thread if sockets should be created as offloaded sockets or not.
+  * Use [libvma.conf](https://github.com/orkmellanox/libvma/wiki/VMA_Configuration_File) for specifing which traffic flows should be offloaded.
+  * Use [VMA extra API](https://github.com/orkmellanox/libvma/blob/master/src/vma/vma_extra.h) - add\_conf\_rule() - for adding libvma.conf rules at run-time.
+  * Use [VMA extra API](https://github.com/orkmellanox/libvma/blob/master/src/vma/vma_extra.h) - thread\_offload() - to specify for each thread if sockets should be created as offloaded sockets or not.
   * Use the environment variable **VMA\_OFFLOADED\_SOCKETS** to specify if sockets should be created as offloaded/not-offloaded by default. It is recommended to use this with thread\_offload() extra API.
 
 
@@ -57,7 +57,7 @@ Currently,VMA is not handling well more than one thread per cpu core. The follow
 
 Currently, these instructions will benefit mainly applications which are using epoll. Application which are using select/poll will not benefit as much, or even suffer from performance degredation.
 
-Please read first the explanation about VMA buffers in ["I need low memory usage"](VMA_Parameters#I_need_low_memory_usage.md).
+Please read first the explanation about VMA buffers in ["I need low memory usage"](https://github.com/orkmellanox/libvma/wiki/VMA_Parameters#i-need-low-memory-usage).
 
 **If you have less networking threads than cores**, use the following parameters:
   * VMA\_RING\_ALLOCATION\_LOGIC\_RX=20
