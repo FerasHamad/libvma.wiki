@@ -57,7 +57,7 @@ Currently,VMA is not handling well more than one thread per cpu core. The follow
 
 Currently, these instructions will benefit mainly applications which are using epoll. Application which are using select/poll will not benefit as much, or even suffer from performance degredation.
 
-Please read first the explanation about VMA buffers in ["I need low memory usage"](https://github.com/orkmellanox/libvma/wiki/VMA_Parameters#i-need-low-memory-usage).
+Please read first the explanation about VMA buffers in ["I need low memory usage"](VMA_Parameters#i-need-low-memory-usage).
 
 **If you have less networking threads than cores**, use the following parameters:
   * VMA\_RING\_ALLOCATION\_LOGIC\_RX=20
