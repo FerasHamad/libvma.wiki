@@ -2,23 +2,37 @@
 
 ## Prerequisites ##
   1. MLNX\_OFED (Download the correct version [here](Downloads)) - install with --vma
-  1. Autoconf, Automake, libtool, unzip, patch, libnl-devel (standart RH6.4 release should come with everything required)
+  1. Autoconf, Automake, libtool, unzip, patch, libnl-devel (standart RH release should come with everything required)
 
 Please look at the file [install.sh](../blob/master/install.sh) before building VMA.
 You can either run `install.sh` or build manually as follow:
 
 ## Build ##
+You have two options:
+
+####Build binary/shared-object####
   1. ./autogen.sh
   1. ./configure --with-ofed=/usr --prefix=/usr --libdir=/usr/lib64 --includedir=/usr/include/mellanox --docdir=/usr/share/doc/libvma --sysconfdir=/etc
   1. make
-  1. make sockperf (to build sockperf)
 
 You can find libvma.so in _path\_to\_vma\_dir_/src/vma/.libs/libvma.so.
 
+####Build RPM / DEB packages####
+For RPM: ./build/build_rpm.sh
+
+For DEB: ./build/build_deb.sh
+
 ## Install ##
+
+####Install binary/shared-object####
+
 After build:
   1. sudo make install
-  1. sudo make install-sockperf (to install sockperf)
+
+####Install RPM / DEB packages####
+For RPM: rpm -ivh libvma*.rpm
+
+For DEB: dpkg -i libvma*.deb
 
 ## Run ##
 
@@ -37,7 +51,7 @@ sockperf
 ## NOTES ##
 1. Download the source by pulling git.
 
-The zip file googlecode offer for download does not contain the required file permissions.
+The zip file offered for download does not contain the required file permissions.
 
 If you still wish to use the zip file, run:
 
@@ -46,10 +60,6 @@ If you still wish to use the zip file, run:
 
 `find ./ -exec touch {} \;`
 
-2. DO NOT USE the scripts under ./build .
+2. DO NOT USE the "internal" script under ./build .
 
-These are part of Mellanox internal automation system, and will not work for you.
-
-We do not support manual building of RPM/DEB packages.
-
-You can find the RPM & DEB packages for each version [here](https://github.com/orkmellanox/libvma/wiki/Downloads).
+It is part of Mellanox internal automation system, and will not work for you.
