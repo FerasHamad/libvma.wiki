@@ -139,7 +139,7 @@ The same goes for VMA\_TX\_BUFS and VMA\_TX\_WRE.
 If your application is only dealing with small packet sizes, you can lower VMA\_MTU in order to save memory.
 
 **The total amount of memory consumed by VMA buffers is calculated by this formula:**
-MEMORY = (VMA\_RX\_BUFS + VMA\_TX\_BUFS) x VMA\_MTU.
+MEMORY = (VMA\_RX\_BUFS + VMA\_TX\_BUFS) x MTU.
 
 
 The default values of the involved parameters are:
@@ -147,7 +147,6 @@ The default values of the involved parameters are:
   * VMA\_TX\_BUFS=200000
   * VMA\_RX\_WRE=16000
   * VMA\_TX\_WRE=16000
-  * VMA\_MTU=1500
 
 ## I need low CPU utilization ##
 
