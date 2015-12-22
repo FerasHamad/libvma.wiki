@@ -3,7 +3,7 @@ Mellanox's Messaging Accelerator (VMA) boosts performance for message-based and 
 to run over Ethernet and/or Infiniband from user-space with full network stack bypass. The result is a reduction in latency by as much as 300%, an increase in application throughput by as much as 200%, higher packets rates and better CPU utilization as compared to applications running on standard Ethernet or InfiniBand interconnect networks.
 
 ### GA Release
-Binary rpm's of VMA are distributed as as an integral part of the MLNX_OFED installation package (install with '--vma' flag).  
+Binary rpm's of VMA are distributed as an integral part of the MLNX_OFED installation package (install with '--vma' flag).  
 Download and install latest VMA GA release rpm as part of [MLNX_OFED GA package from Mellanox.com](http://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers).  
 If needed check the [download archive](Downloads-(Archive)) page.
 
