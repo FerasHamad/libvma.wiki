@@ -1,4 +1,4 @@
-### Older version
+### Older VMA versions
 
 | **libvma version** | **MLNX\_OFED** | **CX3 Firmware** | **Documentation** |
 |:-------------------|:---------------|:-----------------|:------------------|
