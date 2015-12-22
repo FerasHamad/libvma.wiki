@@ -1,12 +1,14 @@
-For VMA page on Mellanox website [click here](http://www.mellanox.com/vma)
+Current VMA GA release download and install binary rpm as part of MLNX_OFED GA package [click here](http://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers)  (install with '--vma' flag)
 
-For the MLNX\_OFED latest version [click here](http://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers).
+Latest stable VMA release candidate pull source tag [click here](https://github.com/Mellanox/libvma/releases) and follow the VMA build instasurtion here(Build)
+
+For VMA main page on Mellanox website [click here](http://www.mellanox.com/vma)
 
 For the ConnectX latest firmware versions [click here](http://www.mellanox.com/page/firmware_download).
 
 
 
-
+**Older version**
 
 | **libvma version** | **MLNX\_OFED** | **CX3 Firmware** | **Documentation** |
 |:-------------------|:---------------|:-----------------|:------------------|
