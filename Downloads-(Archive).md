@@ -1,6 +1,8 @@
-Current VMA GA release download and install binary rpm as part of MLNX_OFED GA package [click here](http://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers)  (install with '--vma' flag)
+**Binary rpm's** of VMA are distributed as as an integral part of the MLNX_OFED installation package (install with '--vma' flag).  
+**Download and install latest VMA GA** release rpm as part of [MLNX_OFED GA package from Mellanox.com](http://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers).  
+If needed check the [download archive](Downloads-(Archive)) page.
 
-Latest stable VMA release candidate pull source tag [click here](https://github.com/Mellanox/libvma/releases) and follow the VMA [build instruction](Build-Instruction)
+You can pull the latest stable VMA **source code tag** from [github releases](https://github.com/Mellanox/libvma/releases) and follow the VMA [build instruction](Build-Instruction).
 
 For VMA main page on Mellanox website [click here](http://www.mellanox.com/vma)
 
