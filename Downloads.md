@@ -10,6 +10,3 @@ Pull the latest stable VMA source tag from [github releases](https://github.com/
 For VMA main page on Mellanox website [click here](http://www.mellanox.com/vma)
 
 For the ConnectX latest firmware versions [click here](http://www.mellanox.com/page/firmware_download).
-
-### Older Versions
-got to the [archived](Downloads-(Archive)) area
