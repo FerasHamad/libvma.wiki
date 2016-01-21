@@ -6,7 +6,7 @@ The [VMA architecture](Architecture) page includes additional information.
 
 ### Download
 Get all download and installation information [here](Downloads).  
-or some quick instruction in order to [build from VMA source](Build-Instruction).  
+or some quick instruction in order to [build VMA from source](Build-Instruction).  
   
 ### Technical Support
 Have a question? please open a [github issue](https://github.com/Mellanox/libvma/issues) or contact support@mellanox.com.  
