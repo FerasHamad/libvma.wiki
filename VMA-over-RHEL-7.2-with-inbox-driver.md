@@ -5,11 +5,19 @@ Meaning, you will not need any additional MLNX_OFED driver besides what you get 
 Follow the installation guide from Redhat  
   
 #### 2. Install Prerequisites:  
+Basic drivers for user space access for Ethernet and Infiniband:  
+
     yum groupinstall -y Infiniband
+    yum install libmlx4
+
+Additional devel packages for libvma compilation:  
+
     yum install libibverbs-devel.x86_64
     yum install librdmacm-devel.x86_64
-    yum install libmlx4
-    yum --setopt=group_package_types=optional install libnl3-devel   (important! Don’t use libnl-devel, use libnl3-devel)
+
+important! Don’t use libnl-devel, use libnl3-devel:  
+
+    yum --setopt=group_package_types=optional install libnl3-devel  
   
 #### 3. Download libvma source:
     git clone https://github.com/Mellanox/libvma.git
@@ -22,10 +30,11 @@ Follow the installation guide from Redhat
     make install
     ldconfig
   
-#### 5. Configure and load driver modules (for ConnectX3 family only):
+#### 5. Configure ConnectX3 and load driver modules:
     echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
     modprobe -rv mlx4_en mlx4_ib mlx4_core
     modprobe -v mlx4_en mlx4_ib mlx4_core rdma_ucm
+NOTE: ConnectX4/LX inbox drivers coming in RHEL-7.3
 
 #### 6. Configure huge-pages for better libvma performance: 
     echo 1000000000 > /proc/sys/kernel/shmmax
@@ -35,7 +44,10 @@ Follow the installation guide from Redhat
     LD_PRELOAD=libvma.so <test_app>
 
 #### 8. For running as _user_ (non _root_):
-1. Set cap_net_raw for the executable. For example to use sockperf:
-    setcap  cap_net_raw=ep /usr/bin/sockperf
-2. When special capabilities are set, LD_PRELOAD can’t be used unless the library is in a standard location (which libvma is now already) and has a special permission – SET_UID:
+Set cap_net_raw for the executable. For example to use sockperf:  
+
+    setcap cap_net_raw=ep /usr/bin/sockperf
+
+Set special permission for library (SET_UID) and place in standard location (which libvma is now already). These steps are required when using LD_PRELOAD with capabilities set on executable.
+
     chmod u+s /usr/lib64/libvma.so.7.0.14
