@@ -30,7 +30,7 @@ important! Don’t use libnl-devel, use libnl3-devel:
     make install
     ldconfig
   
-#### 5. Configure ConnectX3 and load driver modules:
+#### 5. Configure and load driver modules for ConnectX3:
     echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
     modprobe -rv mlx4_en mlx4_ib mlx4_core
     modprobe -v mlx4_en mlx4_ib mlx4_core rdma_ucm
@@ -43,7 +43,7 @@ NOTE: ConnectX4/LX inbox drivers coming in RHEL-7.3
 #### 7. Load libvma and run the app (as _root_):
     LD_PRELOAD=libvma.so <test_app>
 
-#### 8. For running as _user_ (non _root_):
+#### 8. For running as _user_ (as non _root_ user):
 Set cap_net_raw for the executable. For example to use sockperf:  
 
     setcap cap_net_raw=ep /usr/bin/sockperf
