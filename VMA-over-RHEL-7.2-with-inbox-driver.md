@@ -50,7 +50,8 @@ NOTES: ConnectX4/LX inbox drivers coming in RHEL-7.3.
      # configuration for rdma tuning
      *       soft    memlock         unlimited
      *       hard    memlock         unlimited
-# rdma tuning end
+     # rdma tuning end
+
 #### 8. Disable firewall service:
     service firewalld stop
 
