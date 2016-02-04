@@ -39,18 +39,25 @@ NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-ser
 NOTES: ConnectX4/LX inbox drivers coming in RHEL-7.3.
        You may need to put this in a boot script, as some kernels do not load the mlx4 driver with the correct parameters at boot
 
-#### 6. Configure huge-pages and limits for better libvma performance: 
+#### 6. Configure huge-pages for better libvma performance: 
     echo 1000000000 > /proc/sys/kernel/shmmax
     echo 800 > /proc/sys/vm/nr_hugepages
     ulimit -l unlimited
 
-#### 7. Disable firewall service:
+#### 7.Relax memlock restrictions for users
+    Create file rmda.conf in /etc/security/limits.d/
+    with the following:
+     # configuration for rdma tuning
+     *       soft    memlock         unlimited
+     *       hard    memlock         unlimited
+# rdma tuning end
+#### 8. Disable firewall service:
     service firewalld stop
 
-#### 8. Load libvma and run the app (as _root_):
+#### 9. Load libvma and run the app (as _root_):
     LD_PRELOAD=libvma.so <test_app>
 
-#### 9. For running as _user_ (as non _root_ user):
+#### 10. For running as _user_ (as non _root_ user):
 Set cap_net_raw for the executable. For example to use sockperf:  
 
     setcap cap_net_raw=ep /usr/bin/sockperf
