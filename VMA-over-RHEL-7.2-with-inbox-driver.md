@@ -15,9 +15,11 @@ Additional devel packages for libvma compilation:
     yum install libibverbs-devel.x86_64
     yum install librdmacm-devel.x86_64
 
-important! Don’t use libnl-devel, use libnl3-devel:  
+Important! Don’t use libnl-devel, use libnl3-devel:  
 
     yum --setopt=group_package_types=optional install libnl3-devel  
+
+NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-server-optional-rpms" if the above command does not work. Do not be tempted to use libnl-devel !
   
 #### 3. Download libvma source:
     git clone https://github.com/Mellanox/libvma.git
