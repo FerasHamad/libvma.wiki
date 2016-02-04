@@ -39,9 +39,10 @@ NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-ser
 NOTES: ConnectX4/LX inbox drivers coming in RHEL-7.3.
        You may need to put this in a boot script, as some kernels do not load the mlx4 driver with the correct parameters at boot
 
-#### 6. Configure huge-pages for better libvma performance: 
+#### 6. Configure huge-pages and limits for better libvma performance: 
     echo 1000000000 > /proc/sys/kernel/shmmax
     echo 800 > /proc/sys/vm/nr_hugepages
+    ulimit -l unlimited
 
 #### 7. Disable firewall service:
     service firewalld stop
