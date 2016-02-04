@@ -10,6 +10,12 @@ Basic drivers for user space access for Ethernet and Infiniband:
     yum groupinstall -y Infiniband
     yum install libmlx4
 
+You may also need the following: 
+
+    yum install rdma
+    dracut -f
+    systemctl enable rdma
+
 Additional devel packages for libvma compilation:  
 
     yum install libibverbs-devel.x86_64
