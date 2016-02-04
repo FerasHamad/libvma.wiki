@@ -34,7 +34,8 @@ important! Don’t use libnl-devel, use libnl3-devel:
     echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
     modprobe -rv mlx4_en mlx4_ib mlx4_core
     modprobe -v mlx4_en mlx4_ib mlx4_core rdma_ucm
-NOTE: ConnectX4/LX inbox drivers coming in RHEL-7.3
+NOTES: ConnectX4/LX inbox drivers coming in RHEL-7.3
+       You may need to put this in a boot script, as some kernels do not load the mlx4 driver with the correct parameters at boot
 
 #### 6. Configure huge-pages for better libvma performance: 
     echo 1000000000 > /proc/sys/kernel/shmmax
