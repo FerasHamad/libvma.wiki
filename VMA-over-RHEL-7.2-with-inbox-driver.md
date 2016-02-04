@@ -40,10 +40,13 @@ NOTE: ConnectX4/LX inbox drivers coming in RHEL-7.3
     echo 1000000000 > /proc/sys/kernel/shmmax
     echo 800 > /proc/sys/vm/nr_hugepages
 
-#### 7. Load libvma and run the app (as _root_):
+#### 7. Disable firewall service:
+    service firewalld stop
+
+#### 8. Load libvma and run the app (as _root_):
     LD_PRELOAD=libvma.so <test_app>
 
-#### 8. For running as _user_ (as non _root_ user):
+#### 9. For running as _user_ (as non _root_ user):
 Set cap_net_raw for the executable. For example to use sockperf:  
 
     setcap cap_net_raw=ep /usr/bin/sockperf
