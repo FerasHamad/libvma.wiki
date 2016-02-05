@@ -56,16 +56,17 @@ NOTES: ConnectX4/LX inbox drivers coming in RHEL-7.3.
      *       soft    memlock         unlimited
      *       hard    memlock         unlimited
      # rdma tuning end
-    You will need to logout and back in. Now enable for the user
-      ulimit -l unlimited
 
-#### 8. Disable firewall service:
+#### 8. You will need to logout and back in. Now enable new limit for the user
+    ulimit -l unlimited
+
+#### 9. Disable firewall service:
     service firewalld stop
 
-#### 9. Load libvma and run the app (as _root_):
+#### 10. Load libvma and run the app (as _root_):
     LD_PRELOAD=libvma.so <test_app>
 
-#### 10. For running as _user_ (as non _root_ user):
+#### 11. For running as _user_ (as non _root_ user):
 Set cap_net_raw for the executable. For example to use sockperf:  
 
     setcap cap_net_raw=ep /usr/bin/sockperf
