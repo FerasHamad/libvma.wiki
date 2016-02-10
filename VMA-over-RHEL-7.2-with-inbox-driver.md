@@ -34,7 +34,7 @@ NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-ser
 #### 4. Build libvma and install:
     ./autogen.sh
     ./configure --prefix=/usr
-    make –j
+    make -j
     make install
     ldconfig
   
