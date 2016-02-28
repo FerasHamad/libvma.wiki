@@ -13,12 +13,12 @@ DISTRIB_RELEASE=16.04
 DISTRIB_CODENAME=xenial
 DISTRIB_DESCRIPTION="Ubuntu Xenial Xerus (development branch)"
  
-Make sure Connectx3 Pro is connected properly
+##Make sure Connectx3 Pro is connected properly
  
 $  lspci | grep Mellanox
 02:00.0 Network controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
  
-Install Mellanox Drivers and Tools:
+##Install Mellanox Drivers and Tools:
  
 Install Basic drivers for user space access for Ethernet, RDMA and Infiniband:
  
@@ -29,7 +29,7 @@ $ apt-get install libtool autoconf automake build-essential ibutils ibverbs-util
 Install libnl library
  
 $ apt-get install libnl-3-200 libnl-route-3-200 libnl-route-3-dev libnl-utils
-Add modules to Kernel
+##Add modules to Kernel
  
 $ echo mlx4_ib >> /etc/modules
 $ echo ib_umad >> /etc/modules
@@ -37,13 +37,13 @@ $ echo ib_cm >> /etc/modules
 $ echo ib_ucm >> /etc/modules
 $ echo rdma_ucm >> /etc/modules
  
-load Infiniband related drivers
+##load Infiniband related drivers
  
 $ modprobe mlx4_ib; modprobe ib_umad; modprobe ib_cm; modprobe ib_ucm; modprobe rdma_ucm
  
-Change the port type to Ethernet
+##Change the port type to Ethernet
  
-Install MFT tools
+###Install MFT tools
 
 Start mst:
 
@@ -70,11 +70,11 @@ MST devices:
 /dev/mst/mt4103_pci_cr0          - PCI direct access.
                                    domain:bus:dev.fn=0000:02:00.0 bar=0xc7200000 size=0x100000
                                    Chip revision is: 00
-Change the port to Eth:
+##Change the port to Eth:
 $ mlxconfig -d /dev/mst/mt4103_pciconf0 set LINK_TYPE_P1=2 LINK_TYPE_P2=2
 $ reboot
  
-Verify drivers and Connectx3 are up
+#Verify drivers and Connectx3 are up
  
 $ ibstat
 CA 'mlx4_0'
@@ -135,11 +135,11 @@ hca_id: mlx4_0
                         link_layer:             InfiniBand
  
  
-Download libvma source:
+##Download libvma source:
 $ git clone https://github.com/Mellanox/libvma.git
 $ cd libvma
  
-Build and install libvma :
+##Build and install libvma :
  
 $ ./autogen.sh
 $ ./configure --prefix=/usr
@@ -147,7 +147,7 @@ $ make -j
 $ make install
 $ ldconfig
  
-Enable Flow Steering
+##Enable Flow Steering
  
 $ echo options mlx4_core log_num_mgm_entry_size=-1 > /etc/modprobe.d/mlnx.conf
 restart driver
@@ -157,17 +157,17 @@ $ modprobe -r mlx4_core
 $ modprobe mlx4_core
 $ modprobe mlx4_ib
 $ modprobe mlx4_en
-Enable new limit for the user.
+##Enable new limit for the user.
 
 $ ulimit -l unlimited
  
-Memory settings for high performance and RDMA
-Configure huge-pages for better libvma performance:
+#Memory settings for high performance and RDMA
+##Configure huge-pages for better libvma performance:
 
 $ echo 1000000000 > /proc/sys/kernel/shmmax
 
 $ echo 800 > /proc/sys/vm/nr_hugepages
 
-Load libvma and run the app (as root):
+##Load libvma and run the app (as root):
 
 $ LD_PRELOAD=libvma.so <test_app>
