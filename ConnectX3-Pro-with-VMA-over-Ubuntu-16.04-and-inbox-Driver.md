@@ -5,6 +5,7 @@ Please login as root for the below instructions.
  
 ## Install Ubuntu 16.04
 Follow the installation guide from Ubuntu. make sure Kernel is > 4.4. if no then upgrade.
+
 `$ uname -r`
 `4.4.0-2-generic`
 `$ cat /etc/lsb-release`
@@ -16,6 +17,7 @@ Follow the installation guide from Ubuntu. make sure Kernel is > 4.4. if no then
 ##Make sure Connectx3 Pro is connected properly
  
 `$  lspci | grep Mellanox`
+
 `02:00.0 Network controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]`
  
 ##Install Mellanox Drivers and Tools:
