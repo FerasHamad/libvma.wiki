@@ -43,9 +43,9 @@ $ modprobe mlx4_ib; modprobe ib_umad; modprobe ib_cm; modprobe ib_ucm; modprobe 
  
 ##Change the port type to Ethernet
  
-###Install MFT tools
+###Install [MFT Tools](https://community.mellanox.com/docs/DOC-2377)
 
-Start mst:
+##Start mst:
 
 $ mst start
 Starting MST (Mellanox Software Tools) driver set
@@ -54,7 +54,7 @@ Loading MST PCI configuration module - Success
 Create devices
 Unloading MST PCI module (unused) - Success
  
-Get pci details:
+##Get pci details:
 $ mst status
 MST modules:
 ------------
