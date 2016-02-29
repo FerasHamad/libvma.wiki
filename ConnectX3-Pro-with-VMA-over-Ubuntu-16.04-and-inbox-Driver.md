@@ -6,13 +6,13 @@ Please login as root for the below instructions.
 ## Install Ubuntu 16.04
 Follow the installation guide from Ubuntu. make sure Kernel is > 4.4. if no then upgrade.
 
-`$ uname -r`
-`4.4.0-2-generic`
-`$ cat /etc/lsb-release`
-`DISTRIB_ID=Ubuntu`
-`DISTRIB_RELEASE=16.04`
-`DISTRIB_CODENAME=xenial`
-`DISTRIB_DESCRIPTION="Ubuntu Xenial Xerus (development branch)"`
+`$ uname -r`  
+`4.4.0-2-generic`  
+`$ cat /etc/lsb-release`  
+`DISTRIB_ID=Ubuntu`  
+`DISTRIB_RELEASE=16.04`  
+`DISTRIB_CODENAME=xenial`  
+`DISTRIB_DESCRIPTION="Ubuntu Xenial Xerus (development branch)"`  
  
 ##Make sure Connectx3 Pro is connected properly
  
