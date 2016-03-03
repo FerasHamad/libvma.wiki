@@ -4,7 +4,12 @@ Meaning, you will not need any additional MLNX_OFED driver besides what you get 
 #### 1. Install RHEL-7.2
 Follow the installation guide from Redhat  
   
-#### 2. Install Prerequisites:  
+#### 2. Verify a ConnectX-3 Pro is connected properly
+ 
+    $ lspci | grep Mellanox
+    02:00.0 Network controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
+
+#### 3. Install Prerequisites:  
 Basic drivers for user space access for Ethernet and Infiniband:  
 
     yum groupinstall -y Infiniband
@@ -27,18 +32,18 @@ Important! Don’t use libnl-devel, use libnl3-devel:
 
 NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-server-optional-rpms" if the above command does not work. Do not be tempted to use libnl-devel !
   
-#### 3. Download libvma source:
+#### 4. Download libvma source:
     git clone https://github.com/Mellanox/libvma.git
     cd libvma
 
-#### 4. Build libvma and install:
+#### 5. Build libvma and install:
     ./autogen.sh
     ./configure --prefix=/usr
     make -j
     make install
     ldconfig
   
-#### 5. Configure and load driver modules for ConnectX3:
+#### 6. Configure and load driver modules for ConnectX3:
     echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
     modprobe -rv mlx4_en mlx4_ib mlx4_core
     modprobe -v mlx4_en mlx4_ib mlx4_core rdma_ucm
@@ -46,7 +51,7 @@ NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-ser
 NOTES: ConnectX4/LX inbox drivers coming in RHEL-7.3.
        You may need to put this in a boot script, as some kernels do not load the mlx4 driver with the correct parameters at boot
 
-#### 6. Memory settings for high performance and RDMA
+#### 7. Memory settings for high performance and RDMA
 Configure huge-pages for better libvma performance:  
 
     echo 1000000000 > /proc/sys/kernel/shmmax
@@ -65,10 +70,10 @@ You will need to logout and back in and then run:
 
     ulimit -l unlimited
 
-#### 7. Disable firewall service:
+#### 8. Disable firewall service:
     service firewalld stop
 
-#### 8. Load libvma and run the app (as _root_):
+#### 9. Load libvma and run the app (as _root_):
     LD_PRELOAD=libvma.so <test_app>
 
 #### 9. For running as _user_ (as non _root_ user):
