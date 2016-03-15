@@ -13,18 +13,12 @@ Follow the installation guide from Redhat
 Basic drivers for user space access for Ethernet and Infiniband:  
 
     yum groupinstall -y Infiniband
-    yum install libmlx4
-
-You may also need the following: 
-
-    yum install rdma
-    dracut -f
     systemctl enable rdma
+  
 
 Additional devel packages for libvma compilation:  
 
-    yum install libibverbs-devel.x86_64
-    yum install librdmacm-devel.x86_64
+    yum install libibverbs-devel.x86_64 librdmacm-devel.x86_64
 
 Important! Don’t use libnl-devel, use libnl3-devel:  
 
@@ -45,6 +39,7 @@ NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-ser
   
 #### 6. Configure and load driver modules for ConnectX3:
     echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
+    dracut -f
     modprobe -rv mlx4_en mlx4_ib mlx4_core
     modprobe -v mlx4_en mlx4_ib mlx4_core rdma_ucm
 
