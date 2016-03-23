@@ -9,9 +9,10 @@ For older VMA release check the [download archive](Downloads-(Archive)) page.
 #### Source Distribution  
 Pull the latest stable VMA source tag from [github releases](https://github.com/Mellanox/libvma/releases) and follow the [VMA build instruction](Build-Instruction).
 
-#### VMA for RHEL-7.2 with inbox drivers
-You can use VMA on RHEL-7.2 based on the inbox drivers coming from Redhat. That means without a MLNX_OFED installed.  
-Follow [these](VMA-over-RHEL-7.2-with-inbox-driver) instructions for preparing the server and VMA on RHEL-7.2.  
+#### VMA for inbox drivers
+You can use VMA on several different distributions with the inbox drivers.  
+That means without installing MLNX_OFED on the box, just pulling the packages coming from RedHat or Ubuntu.  
+Follow these instructions for preparing a machine with VMA on: [RHEL-7.2](VMA-over-RHEL-7.2-with-inbox-driver), [Ubuntu-16.04](VMA-over-Ubuntu-16.04-and-inbox-Driver).  
 
 #### Additional Information 
 For VMA main page on Mellanox website [click here](http://www.mellanox.com/vma)
