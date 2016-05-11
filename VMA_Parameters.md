@@ -1,7 +1,7 @@
 ### VMA Parameters ###
 
 This wiki page will help you choose the correct VMA parameters for your application.
-
+a
 For the full list of VMA parameters, default values and explanations,  please see [README.txt](../blob/master/README.txt).
 
 
@@ -85,6 +85,8 @@ You may try using the option 30 or 31 even for less threads than cores.
 
 
 Also, the parameter VMA\_THREAD\_MODE=3 might help, but it might make things worse, so you need to try and check.
+
+**WARNING:** This feature might hurt performance for applications which their main processing loop is based in _select()_ and/or _poll()_.
 
 
 
