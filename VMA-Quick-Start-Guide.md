@@ -154,8 +154,89 @@ Client Side:
 
 Note the additional VMA header on both the client and server  
 
-**Average latency:**
-**Over O.S is 6.612 usec**
-**Over VMA 1.420 usec**
+**Average latency:**  
+**Over O.S is 6.612 usec**  
+**Over VMA 1.420 usec**  
 
-#### Note: These machine are running with a fresh OS install, no hardware or OS tuning. With tuning the average and outliers results will reduce further.  
+#### Note: 
+These machine are running with a fresh OS install, no hardware or OS tuning. With tuning the average and outliers results will reduce further.  
+
+### Basic tuning:  
+1. Stop irqbalance – service stop irqbalance  
+1. How to run process on specific CPU that belongs to the relevant  NUMA:  
+ 1. Start mst tool (already installed with MLNX_OFED): `mst start`  
+ 1. Check which NUMA related to your device: `mst status –v`  
+
+Example:
+
+    [root@r-host144 ~]# mst status -v
+    MST modules:
+    ------------
+        MST PCI module loaded
+        MST PCI configuration module loaded
+    PCI devices:
+    ------------
+    DEVICE_TYPE             MST                           PCI       RDMA    NET                              NUMA
+    ConnectX3Pro(rev:0)   /dev/mst/mt4103_pci_cr0   81:00.0   mlx4_0  net-eth18,net-eth17    1
+
+* The above output shows that ConnectX3Pro installed next to NUMA 1  
+
+  1. Check which CPU’s related to the specific NUMA: `lscpu`  
+
+Example:
+
+    [root@r-host144 ~]# lscpu
+    NUMA node0 CPU(s):     0-13,28-41
+    NUMA node1 CPU(s):     14-27,42-55
+      
+* The above output shows that:  
+CPU’s 0-13 & 28-41 related to NUMA 0  
+CPU’s 14-27 & 42-55 related to NUMA 1  
+
+  1. Since we want to use Numa 1 we should run on one of the following CPU’s:  
+`14-27 & 42-55`
+
+  1. In order to run VMA process on specific CPU use taskset command:  
+    1. Server side: `LD_PRELOAD=libvma.so taskset -c 15 sockperf sr -i < MLX IP interface >`  
+    1. Client side: `LD_PRELOAD=libvma.so taskset -c 15 sockperf pp -i < IP of FIRST machine MLX interface >`  
+
+* In this example we use CPU 15 that belongs to NUMA 1  
+* You can also use “numactl –hardware”  
+
+1. VMA parameter - Tuning RX calls with `VMA_RX_POLL`:
+  1. For blocking sockets only, control the number of times to poll on RX path for ready packets before going to sleep (wait for interrupt in blocked mode).
+
+* For best latency, use -1 for infinite polling.
+* For low CPU usage use 1 for single poll.
+* Default value is 100000
+
+Command line example:  
+Server: `VMA_RX_POLL=-1  LD_PRELOAD=libvma.so taskset -c 15   sockperf sr -i 17.209.13.142`  
+Client: `VMA_RX_POLL=-1  LD_PRELOAD=libvma.so taskset -c 15  sockperf pp -i 17.209.13.142 -t 5`  
+
+
+### Machine BIOS configurations:  
+
+Each machine have its own BIOS parameters.  
+Read your vendor tuning guide.  
+Generally, you should look for the following:  
+1. Enable Max performance mode  
+1. Enable Turbo mode  
+1. Power modes – disable C-states and P-states, don’t let the CPU sleep on idle  
+1. Hyperthreading – there is no right answer if you should have it on or off  
+_ON_ means you’ll have more CPU to handle kernel tasks, so the amortized cost will be smaller for each CPU.
+_OFF_ means you don’t share cache with other CPUs, so cache utilization is better.  
+Basically, if all of your system jitter is under control, it will be better turned-off, if not keep it on.  
+1. Disable SMI interrupts.  
+Look for “Processor Power and Utilization Monitoring” and “Memory Pre-Failure Notification” SMIs.  
+The OS is not aware of these interrupts, so the only way you might be able to notice them is by reading the CPU msr register.  
+You need to carefully read your vendor BIOS tuning guide, as the vendors tend to hide these options, so you will not be able to access them unless pressing some key-combination while in the BIOS menu.  
+
+
+### Further Reading / Tuning  
+Now VMA is working, it’s important to implement any server manufacturer and Linux distribution tuning recommendations for lowest latency.  
+
+Few examples:
+* HP server guide: [http://h10032.www1.hp.com/ctg/Manual/c01804533.pdf](http://h10032.www1.hp.com/ctg/Manual/c01804533.pdf)
+
+* RedHat guide: [https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Performance_Tuning_Guide/Red_Hat_Enterprise_Linux-7-Performance_Tuning_Guide-en-US.pdf](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Performance_Tuning_Guide/Red_Hat_Enterprise_Linux-7-Performance_Tuning_Guide-en-US.pdf)
