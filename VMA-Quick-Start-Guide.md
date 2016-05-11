@@ -203,7 +203,7 @@ CPU’s 14-27 & 42-55 related to NUMA 1
 * In this example we use CPU 15 that belongs to NUMA 1  
 * You can also use “numactl –hardware”  
 
-1. VMA parameter - Tuning RX calls with `VMA_RX_POLL`:
+3. VMA parameter - Tuning RX calls with `VMA_RX_POLL`:
   1. For blocking sockets only, control the number of times to poll on RX path for ready packets before going to sleep (wait for interrupt in blocked mode).
 
 * For best latency, use -1 for infinite polling.
@@ -220,6 +220,7 @@ Client: `VMA_RX_POLL=-1  LD_PRELOAD=libvma.so taskset -c 15  sockperf pp -i 17.2
 Each machine have its own BIOS parameters.  
 Read your vendor tuning guide.  
 Generally, you should look for the following:  
+
 1. Enable Max performance mode  
 1. Enable Turbo mode  
 1. Power modes – disable C-states and P-states, don’t let the CPU sleep on idle  
