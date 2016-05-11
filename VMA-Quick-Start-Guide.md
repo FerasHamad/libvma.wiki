@@ -50,7 +50,7 @@ Example:
     libvma-devel-7.0.14-1.x86_64
 
 
-5. First let’s try running sockperf without VMA:  
+#### 5. First let’s try running sockperf without VMA:  
   * On the first machine (Server side): `sockperf server`  
   * On the second (Client side): `sockperf ping-pong -i <IP of FIRST machine MLX interface>  -t <test duration>`  
   * Example:  
@@ -94,3 +94,68 @@ Client Side:
     sockperf: ---> percentile  25.00 =    5.463
     sockperf: ---> <MIN> observation =    5.042
  
+
+#### 6. Now with VMA:
+* On the first machine: `LD_PRELOAD=libvma.so sockperf server`  
+* On the second: `LD_PRELOAD=libvma.so sockperf ping-pong -t <test duration> -i <IP of FIRST machine MLX interface>`  
+* Example:
+
+Server Side:
+
+    [root@r-host142 ~]# LD_PRELOAD=libvma.so sockperf server
+     VMA INFO   : ---------------------------------------------------------------------------
+     VMA INFO   : VMA_VERSION: 7.0.14-0 Release built on Dec  7 2015 13:14:39
+     VMA INFO   : Cmd Line: sockperf server
+     VMA INFO   : OFED Version: MLNX_OFED_LINUX-3.2-0.0.3.0:
+     VMA INFO   : Log Level                      3                          [VMA_TRACELEVEL]
+     VMA INFO   : ---------------------------------------------------------------------------
+    sockperf: == version #2.7-41.git241c4528ae75 ==
+    sockperf: [SERVER] listen on:
+    [ 0] IP = 0.0.0.0         PORT = 11111 # UDP
+    sockperf: Warmup stage (sending a few dummy messages)...
+    sockperf: [tid 33634] using recvfrom() to block on socket(s)
+
+
+Client Side:
+
+    [root@r-host144 ~]# LD_PRELOAD=libvma.so sockperf ping-pong -i 11.209.13.142 
+     VMA INFO   : ---------------------------------------------------------------------------
+     VMA INFO   : VMA_VERSION: 7.0.14-0 Release built on Dec  7 2015 13:14:39
+     VMA INFO   : Cmd Line: sockperf ping-pong -i 11.209.13.142 -t 10
+     VMA INFO   : OFED Version: MLNX_OFED_LINUX-3.2-0.0.3.0:
+     VMA INFO   : Log Level                      3                          [VMA_TRACELEVEL]
+     VMA INFO   : ---------------------------------------------------------------------------
+    sockperf: == version #2.7-41.git241c4528ae75 ==
+    sockperf[CLIENT] send on:sockperf: using recvfrom() to block on socket(s)
+    [ 0] IP = 11.209.13.142   PORT = 11111 # UDP
+    sockperf: Warmup stage (sending a few dummy messages)...
+    sockperf: Starting test...
+    sockperf: Test end (interrupted by timer)
+    sockperf: Test ended
+    sockperf: [Total Run] RunTime=1.100 sec; SentMessages=377651; ReceivedMessages=377650
+    sockperf: ========= Printing statistics for Server No: 0
+    sockperf: [Valid Duration] RunTime=1.000 sec; SentMessages=348797; ReceivedMessages=348797
+    sockperf: ====> avg-lat=  1.420 (std-dev=0.164)
+    sockperf: # dropped messages = 0; # duplicated messages = 0; # out-of-order messages = 0
+    sockperf: Summary: Latency is 1.420 usec
+    sockperf: Total 348797 observations; each percentile contains 3487.97 observations
+    sockperf: ---> <MAX> observation =    9.325
+    sockperf: ---> percentile  99.99 =    6.666
+    sockperf: ---> percentile  99.90 =    2.337
+    sockperf: ---> percentile  99.50 =    2.121
+    sockperf: ---> percentile  99.00 =    2.088
+    sockperf: ---> percentile  95.00 =    1.621
+    sockperf: ---> percentile  90.00 =    1.450
+    sockperf: ---> percentile  75.00 =    1.407
+    sockperf: ---> percentile  50.00 =    1.387
+    sockperf: ---> percentile  25.00 =    1.366
+    sockperf: ---> <MIN> observation =    1.309
+
+
+Note the additional VMA header on both the client and server  
+
+**Average latency:**
+**Over O.S is 6.612 usec**
+**Over VMA 1.420 usec**
+
+#### Note: These machine are running with a fresh OS install, no hardware or OS tuning. With tuning the average and outliers results will reduce further.  
