@@ -162,7 +162,6 @@ Note the additional VMA header on both the client and server
 These machine are running with a fresh OS install, no hardware or OS tuning. With tuning the average and outliers results will reduce further.  
 
 ### Basic tuning:  
-1. Stop irqbalance – service stop irqbalance  
 1. How to run process on specific CPU that belongs to the relevant  NUMA:  
  1. Start mst tool (already installed with MLNX_OFED): `mst start`  
  1. Check which NUMA related to your device: `mst status –v`  
