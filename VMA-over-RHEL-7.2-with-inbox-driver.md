@@ -13,9 +13,7 @@ Follow the installation guide from Redhat
 Basic drivers for user space access for Ethernet and Infiniband:  
 
     yum groupinstall -y Infiniband
-    systemctl enable rdma
   
-
 Additional devel packages for libvma compilation:  
 
     yum install libibverbs-devel.x86_64 librdmacm-devel.x86_64
@@ -32,10 +30,8 @@ NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-ser
 
 #### 5. Build libvma and install:
     ./autogen.sh
-    ./configure --prefix=/usr
-    make -j
-    make install
-    ldconfig
+    ./configure --prefix=/usr --libdir=/usr/lib64
+    make -j install
   
 #### 6. Configure and load driver modules for ConnectX3:
     echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
@@ -53,7 +49,7 @@ Configure huge-pages for better libvma performance:
     echo 800 > /proc/sys/vm/nr_hugepages
 
 Relax memlock restrictions for users allowing more direct memory mapping for HW.  
-Create file _/etc/security/limits.d/rmda.conf_ with the following:  
+Create file _/etc/security/limits.d/rdma.conf_ with the following:  
 
      # configuration for rdma tuning
      *       soft    memlock         unlimited
@@ -66,7 +62,7 @@ You will need to logout and back in and then run:
     ulimit -l unlimited
 
 #### 8. Disable firewall service:
-    service firewalld stop
+    systemctl disable firewalld
 
 #### 9. Load libvma and run the app (as _root_):
     LD_PRELOAD=libvma.so <test_app>
@@ -78,4 +74,4 @@ Set cap_net_raw for the executable. For example to use sockperf:
 
 Set special permission for library (SET_UID) and place in standard location (which libvma is now already). These steps are required when using LD_PRELOAD with capabilities set on executable.
 
-    chmod u+s /usr/lib64/libvma.so.7.0.14
+    chmod u+s /usr/lib64/libvma.so.8*
