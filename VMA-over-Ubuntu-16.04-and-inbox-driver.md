@@ -144,7 +144,7 @@ Load related drivers in system:
     $ git clone https://github.com/Mellanox/libvma.git
     $ cd libvma
     $ ./autogen.sh
-    $ ./configure --prefix=/usr
+    $ ./configure --prefix=/usr --libdir=/usr/lib64
     $ make -j
     $ make install
     $ ldconfig
@@ -161,7 +161,7 @@ Configure huge-pages for better libvma performance:
     $ echo 800 > /proc/sys/vm/nr_hugepages
 
 Relax memlock restrictions for users allowing more direct memory mapping for HW.  
-Create file _/etc/security/limits.d/rmda.conf_ with the following:  
+Create file _/etc/security/limits.d/rdma.conf_ with the following:  
 
      # configuration for rdma tuning
      *       soft    memlock         unlimited
@@ -184,4 +184,4 @@ Set cap_net_raw for the executable. For example to use sockperf:
 
 Set special permission for library (SET_UID) and place in standard location (which libvma is now already). These steps are required when using LD_PRELOAD with capabilities set on executable.
 
-    $ chmod u+s /usr/lib64/libvma.so.7.0.14
+    $ chmod u+s /usr/lib64/libvma.so.8*
