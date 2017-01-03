@@ -1,7 +1,8 @@
-This page will help you get VMA installed and running on a clean RHEL-7.2 with the inbox drivers coming from Redhat.  
-Meaning, you will not need any additional MLNX_OFED driver besides what you get from Redhat and the latest VMA copy.
+This page will help you get VMA installed and running on a clean RHEL with the inbox drivers coming from Redhat.  
+Meaning, you will not need any additional MLNX_OFED driver besides what you get from Redhat and the latest VMA copy.  
+**NOTE: Only versions 7.2 and up are supported.**
 
-#### 1. Install RHEL-7.2
+#### 1. Install RHEL-7.x
 Follow the installation guide from Redhat  
   
 #### 2. Verify a ConnectX-3 Pro or ConnectX-4 NIC is connected properly
