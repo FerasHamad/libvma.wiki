@@ -4,10 +4,11 @@ Meaning, you will not need any additional MLNX_OFED driver besides what you get 
 #### 1. Install RHEL-7.2
 Follow the installation guide from Redhat  
   
-#### 2. Verify a ConnectX-3 Pro is connected properly
+#### 2. Verify a ConnectX-3 Pro or ConnectX-4 NIC is connected properly
  
     $ lspci | grep Mellanox
     02:00.0 Network controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
+    03:00.0 Ethernet controller: Mellanox Technologies MT27700 Family [ConnectX-4]
 
 #### 3. Install Prerequisites:  
 Basic drivers for user space access for Ethernet and Infiniband:  
