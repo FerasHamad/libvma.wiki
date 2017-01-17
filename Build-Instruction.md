@@ -30,6 +30,8 @@ After build:
   1. sudo make install
   2. sudo _path_to_vma_install_dir_/etc/init.d/vma start
 
+Note: step 2 is needed Starting version 8.2.6
+
 ####Install RPM / DEB packages####
 For RPM: rpm -ivh libvma*.rpm
 
