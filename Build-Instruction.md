@@ -12,10 +12,10 @@ You have two options:
 
 ####Build binary/shared-object####
   1. ./autogen.sh
-  1. ./configure --with-ofed=/usr --prefix=/usr --libdir=/usr/lib64 --includedir=/usr/include/mellanox --docdir=/usr/share/doc/libvma --sysconfdir=/etc
-  1. make
+  2. ./configure --with-ofed=/usr --prefix=/usr --libdir=/usr/lib64 --includedir=/usr/include/mellanox --docdir=/usr/share/doc/libvma --sysconfdir=/etc
+  3. make
 
-You can find libvma.so in _path\_to\_vma\_dir_/src/vma/.libs/libvma.so.
+You can find libvma.so in _path_to_vma_source_dir_/src/vma/.libs/libvma.so.
 
 ####Build RPM / DEB packages####
 For RPM: ./build/build_rpm.sh
@@ -28,6 +28,7 @@ For DEB: ./build/build_deb.sh
 
 After build:
   1. sudo make install
+  2. sudo _path_to_vma_install_dir_/etc/init.d/vma start
 
 ####Install RPM / DEB packages####
 For RPM: rpm -ivh libvma*.rpm
