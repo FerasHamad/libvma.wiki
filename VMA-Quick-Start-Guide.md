@@ -240,3 +240,6 @@ Few examples:
 * HP server guide: [http://h10032.www1.hp.com/ctg/Manual/c01804533.pdf](http://h10032.www1.hp.com/ctg/Manual/c01804533.pdf)
 
 * RedHat guide: [https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Performance_Tuning_Guide/Red_Hat_Enterprise_Linux-7-Performance_Tuning_Guide-en-US.pdf](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/pdf/Performance_Tuning_Guide/Red_Hat_Enterprise_Linux-7-Performance_Tuning_Guide-en-US.pdf)
+
+* VMA Performance Tuning Guide in Mellanox community: https://community.mellanox.com/docs/DOC-2797
+* Understanding BIOS Configuration for Performance Tuning in Mellanox community: https://community.mellanox.com/docs/DOC-2488
