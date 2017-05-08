@@ -15,3 +15,5 @@ You can also ask in our VMA [discussion list](http://groups.google.com/group/lib
 ### Additional Information
 * Main VMA page on Mellanox.com: http://www.mellanox.com/vma/
 * Check out the rest of the Wiki pages in this project
+* VMA Performance Tuning Guide in Mellanox community: https://community.mellanox.com/docs/DOC-2797
+* Understanding BIOS Configuration for Performance Tuning in Mellanox community: https://community.mellanox.com/docs/DOC-2488
