@@ -1,3 +1,7 @@
+It's recommended to review the Installation guide and user manual from: http://www.mellanox.com/page/software_vma?mtag=vma
+These are the most updated document and provide all the necessary information on how to use VMA.
+
+This
 VMA Quick Start Guide (January 2016)
 This guide gather the best practice how to implement step by step VMA offloading in your setup.
 This guide was tested on two HP DL-380 servers with RH7.1, x86_64 connected to Ethernet Mellanox switch.
