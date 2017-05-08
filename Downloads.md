@@ -4,7 +4,7 @@ Download and install latest VMA GA release rpm as part of [MLNX_OFED GA package 
 
 MLNX_OFED installation package that includes VMA is available for most RHEL, SLES, Ubuntu and Fedora distributions.  
 
-For older VMA release check the [download archive](Downloads-(Archive)) page.
+For VMA main page on Mellanox website [click here](http://www.mellanox.com/vma)
 
 #### Source Distribution  
 Pull the latest stable VMA source tag from [github releases](https://github.com/Mellanox/libvma/releases) and follow the [VMA build instruction](Build-Instruction).
@@ -15,6 +15,5 @@ That means without installing MLNX_OFED on the box, just pulling the packages co
 Follow these instructions for preparing a machine with VMA on: [RHEL-7.x](VMA-over-RHEL-7.x-with-inbox-driver), [Ubuntu-16.04](VMA-over-Ubuntu-16.04-and-inbox-Driver).  
 
 #### Additional Information 
-For VMA main page on Mellanox website [click here](http://www.mellanox.com/vma)
 
 For the ConnectX latest firmware versions [click here](http://www.mellanox.com/page/firmware_download).
