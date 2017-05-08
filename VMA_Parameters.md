@@ -8,15 +8,17 @@ For the full list of VMA parameters, default values and explanations,  please se
 Do not ignore any VMA errors/warnings as a result of changing VMA parameters! Some of your settings are probably problematic.
 
 __________________________________________________________________________
-In general VMA support number of specs with pre-configured settings – 
+VMA support number of specs with pre-configured settings – 
 
 **Latency profile spec** - optimized latency from basic use cases. System is tuned to keep balance between Kernel and VMA. 
   Note: It may not reach the maximum bandwidth
   Example: VMA_SPEC=latency
+
 **Multi ring latency spec** - optimized for use cases that are keen on latency where two application communicate using send-only and receive-only TCP sockets
   Example: VMA_SPEC=multi_ring_latency
 
 **Recommended configuration**
+
 $ VMA_SPEC=latency LD_PRELOAD=$VMA_LOAD numactl --cpunodebind=1 taskset -c 7,9 sockperf...........
 __________________________________________________________________________
 
