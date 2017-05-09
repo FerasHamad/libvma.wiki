@@ -2,11 +2,10 @@ This guide gather best practice steps for VMA usage - It's recommended to review
 These are the most updated document and provide all the necessary information on how to use VMA.
 
 The measurements were taken on two HP HPE ProLiant DL360 Gen9 CPU E5-2697 v3 @ 2.60GHz (Max turbo 3.6Ghz)
-servers with CentOS 7.2 x86_64. Two Mellanox ConnectX-4 connected back to back.
-
-
+servers with CentOS 7.2 x86_64. Two Mellanox ConnectX-4 connected back to back. Ethernet speed was configured to **10Gig**.
 
 ### **Preconditions:**
+* It's very important to use a tuned machine and the correct NUMA & cores (more on that in [VMA Tuning Guide](https://community.mellanox.com/docs/DOC-2797))  
 * Two Machines – one for the server role and second as a client  
 * Management interfaces configured with an IP and machines can ping each other  
 * Physical installation of Mellanox Card in your machines  
@@ -24,45 +23,45 @@ Example:
   * Refer to the VMA installation guide in here: http://www.mellanox.com/page/software_vma?mtag=vma
 #### 2. Kernel Performance without VMA (for reference)
   * **First machine (Server side):**  
-    `$ sockperf server -i 11.4.3.1`  
+    `$ numactl --cpunodebind=1 taskset -c 19,13 sockperf  sr  --msg-size 14 --ip 11.4.3.3 --port 19140 –tcp`  
 
     Server side example output:  
       sockperf: == version #2.8-0.git3dd5971d7d7a ==  
       sockperf: [SERVER] listen on:  
-      [0] IP = 11.4.3.1 PORT = 11111 # UDP  
+      [0] IP = 11.4.3.1 3   PORT = 19140 # TCP  
       sockperf: Warmup stage (sending a few dummy messages)...  
 
    * **Second machine run (Client side):**  
-    `$ sockperf ping-pong -t 10 -i 11.4.3.1 `
+    `$ numactl --cpunodebind=1 taskset -c 19,13 sockperf  pp --time 4  --msg-size 14 --ip 11.4.3.3 --port 19140 –tcp `
 
 **Client side example output:**  
 
-    sockperf: == version #2.8-0.git3dd5971d7d7a ==  
+    sockperf: == version #2.8-0.git3dd5971d7d7a ==
     sockperf[CLIENT] send on:sockperf: using recvfrom() to block on socket(s)  
-    [ 0] IP = 11.4.3.1 PORT = 11111 # UDP  
+      
+    [ 0] IP = 11.4.3.3        PORT = 19140 # TCP  
     sockperf: Warmup stage (sending a few dummy messages)...  
     sockperf: Starting test...  
     sockperf: Test end (interrupted by timer)  
     sockperf: Test ended  
-    sockperf: [Total Run] RunTime=10.100 sec; SentMessages=800194;  
-    ReceivedMessages=800193  
-    sockperf: ========= Printing statistics for Server No: 0  
-    sockperf: [Valid Duration] RunTime=10.000 sec; SentMessages=793298;  
-    ReceivedMessages=793298  
-    sockperf: ====> avg-lat= 6.279 (std-dev=0.608)
+    sockperf: [Total Run] RunTime=4.100 sec; SentMessages=469124; ReceivedMessages=469123
+    sockperf: ========= Printing statistics for Server No: 0
+    sockperf: [Valid Duration] RunTime=4.000 sec; SentMessages=457948; ReceivedMessages=457948
+    sockperf: ====> avg-lat=  4.349 (std-dev=0.336)
     sockperf: # dropped messages = 0; # duplicated messages = 0; # out-of-order messages = 0
-    sockperf: Summary: Latency is 6.279 usec
-    sockperf: Total 793298 observations; each percentile contains 7932.98 observations
-    sockperf: ---> <MAX> observation = 16.055
-    sockperf: ---> percentile 99.999 = 11.243
-    sockperf: ---> percentile 99.990 = 10.171
-    sockperf: ---> percentile 99.900 = 9.263
-    sockperf: ---> percentile 99.000 = 8.354
-    sockperf: ---> percentile 90.000 = 7.123
-    sockperf: ---> percentile 75.000 = 6.503
-    sockperf: ---> percentile 50.000 = 5.982
-    sockperf: ---> percentile 25.000 = 5.927
-    sockperf: ---> <MIN> observation = 5.636
+    sockperf: Summary: Latency is 4.349 usec
+    sockperf: Total 457948 observations; each percentile contains 4579.48 observations
+    sockperf: ---> <MAX> observation =   42.027
+    sockperf: ---> percentile 99.999 =    6.944
+    sockperf: ---> percentile 99.990 =    6.493
+    sockperf: ---> percentile 99.900 =    5.543
+    sockperf: ---> percentile 99.000 =    5.027
+    sockperf: ---> percentile 90.000 =    4.753
+    sockperf: ---> percentile 75.000 =    4.604
+    sockperf: ---> percentile 50.000 =    4.401
+    sockperf: ---> percentile 25.000 =    4.041
+    sockperf: ---> <MIN> observation =    3.576
+
 
 ### 3. VMA Performance  
 VMA performance has been checked by running sockperf and using the **VMA_SPEC=latency** environment variable
