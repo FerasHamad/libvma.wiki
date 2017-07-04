@@ -54,6 +54,7 @@ Follow the installation guide from Redhat
  1. **Memory settings for high performance and RDMA Configure huge-pages for better libvma performance**:  
 
       echo 1000000000 > /proc/sys/kernel/shmmax
+
       echo 800 > /proc/sys/vm/nr_hugepages
 
    Relax memlock restrictions for users allowing more direct memory mapping for HW.  
