@@ -17,7 +17,7 @@ Follow the installation guide from Redhat
      yum install libvma
 
 #### RHEL-7.2
-## 1. Install Prerequisites:  
+### 1. ## Install Prerequisites:  
 Basic drivers for user space access for Ethernet and Infiniband:  
 
     yum groupinstall -y Infiniband
