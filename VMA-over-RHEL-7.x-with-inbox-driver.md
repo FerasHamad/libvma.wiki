@@ -11,10 +11,9 @@ Follow the installation guide from Redhat
     02:00.0 Network controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
     03:00.0 Ethernet controller: Mellanox Technologies MT27700 Family [ConnectX-4]
 
-#### 3. Install VMA
+#### 3. Install libvma
 
 #### RHEL-7.3 and above:
-###  Install libvma
      yum install libvma
 
 #### RHEL-7.2
