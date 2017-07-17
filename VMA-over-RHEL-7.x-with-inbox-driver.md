@@ -18,39 +18,39 @@ Follow the installation guide from Redhat
  1. **Install Prerequisites**:  
     Basic drivers for user space access for Ethernet and Infiniband:  
 
-    yum groupinstall -y Infiniband
+        yum groupinstall -y Infiniband
   
     Additional devel packages for libvma compilation:  
 
-    yum install libibverbs-devel.x86_64 librdmacm-devel.x86_64
+        yum install libibverbs-devel.x86_64 librdmacm-devel.x86_64
 
     Important! Don’t use libnl-devel, use libnl3-devel:  
 
-    yum --setopt=group_package_types=optional install libnl3-devel  
+        yum --setopt=group_package_types=optional install libnl3-devel  
 
     NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-server-optional-rpms" if the above command does not work. Do not be tempted to use libnl-devel !
   
  2. **Download libvma source**:
 
-    git clone https://github.com/Mellanox/libvma.git
+        git clone https://github.com/Mellanox/libvma.git
 
-    cd libvma
+        cd libvma
 
  3. **Build libvma and install**:
 
-    ./autogen.sh
+        ./autogen.sh
 
-    ./configure --prefix=/usr --libdir=/usr/lib64
+        ./configure --prefix=/usr --libdir=/usr/lib64
 
-    make -j install
+        make -j install
   
 
 ### 4. Common Configurations:
  1. **Memory settings for high performance and RDMA Configure huge-pages for better libvma performance**:  
 
-      echo 1000000000 > /proc/sys/kernel/shmmax
+         echo 1000000000 > /proc/sys/kernel/shmmax
 
-      echo 800 > /proc/sys/vm/nr_hugepages
+         echo 800 > /proc/sys/vm/nr_hugepages
 
    Relax memlock restrictions for users allowing more direct memory mapping for HW.  
    Create file _/etc/security/limits.d/rdma.conf_ with the following:  
@@ -67,27 +67,27 @@ Follow the installation guide from Redhat
 
  2. **Configure and load driver modules for ConnectX-3/ConnectX-3 Pro**:
 
-    echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
-    dracut -f
+        echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
+        dracut -f
 
-    modprobe -rv mlx4_en mlx4_ib mlx4_core
+        modprobe -rv mlx4_en mlx4_ib mlx4_core
 
-    modprobe -v mlx4_en mlx4_ib mlx4_core rdma_ucm
+        modprobe -v mlx4_en mlx4_ib mlx4_core rdma_ucm
 
  3. **Disable firewall service**:
-    systemctl disable firewalld
+        systemctl disable firewalld
 
  4. **Load libvma and run the app (as _root_)**:
-    LD_PRELOAD=libvma.so <test_app>
+        LD_PRELOAD=libvma.so <test_app>
 
  5. **For running as _user_ (as non _root_ user)**:
     Set cap_net_raw for the executable. For example to use sockperf:  
 
-       setcap cap_net_raw=ep /usr/bin/sockperf
+        setcap cap_net_raw=ep /usr/bin/sockperf
 
     Set special permission for library (SET_UID) and place in standard location (which libvma is now already). These steps are required when using LD_PRELOAD with capabilities set on executable.
 
-      chmod u+s /usr/lib64/libvma.so.8*
+        chmod u+s /usr/lib64/libvma.so.8*
 
 ### 5. Supported Mellanox NICs:
    **1. RHEL-7.2**
