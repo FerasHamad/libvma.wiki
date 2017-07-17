@@ -5,11 +5,9 @@ Meaning, you will not need any additional MLNX_OFED driver besides what you get 
 ### 1. Install RHEL-7.x
 Follow the installation guide from Redhat  
   
-### 2. Verify a ConnectX-3 Pro or ConnectX-4 NIC is connected properly
+### 2. Verify Mellanox NIC is connected properly
  
     $ lspci | grep Mellanox
-    02:00.0 Network controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
-    03:00.0 Ethernet controller: Mellanox Technologies MT27700 Family [ConnectX-4]
 
 ### 3. Install libvma
 
@@ -84,3 +82,15 @@ Follow the installation guide from Redhat
     Set special permission for library (SET_UID) and place in standard location (which libvma is now already). These steps are required when using LD_PRELOAD with capabilities set on executable.
 
       chmod u+s /usr/lib64/libvma.so.8*
+
+#### Supported Mellanox NICs:
+**RHEL 7.2**
+ConnectX2 – 2.9.1000 (sanity only)
+ConnectX3 – 2.34.5000
+ConnectX3-Pro – 2.34.5000
+Connect-IB – 10.100.6440
+ConnectX4 – 12.0100.6440
+
+**RHEL 7.3**
+Follow the link under chapter 1 [Supported HCAs Firmware Versions]
+
