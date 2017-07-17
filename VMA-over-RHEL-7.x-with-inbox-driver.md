@@ -48,7 +48,7 @@ Follow the installation guide from Redhat
     NOTES: ConnectX4/LX inbox drivers coming in RHEL-7.3.
     You may need to put this in a boot script, as some kernels do not load the mlx4 driver with the correct parameters at boot
 
-#### Common Configurations:
+### 4. Common Configurations:
  1. **Memory settings for high performance and RDMA Configure huge-pages for better libvma performance**:  
 
       echo 1000000000 > /proc/sys/kernel/shmmax
@@ -83,8 +83,8 @@ Follow the installation guide from Redhat
 
       chmod u+s /usr/lib64/libvma.so.8*
 
-#### Supported Mellanox NICs:
-**RHEL 7.2**
+### 5. Supported Mellanox NICs:
+   **1. RHEL 7.2**
 
     ConnectX2 – 2.9.1000 (sanity only)
 
@@ -96,7 +96,7 @@ Follow the installation guide from Redhat
 
     ConnectX4 – 12.0100.6440
 
-**RHEL 7.3**
+   **2. RHEL 7.3**
 
   Check the release notes link under chapter 1 [Supported HCAs Firmware Versions]
 
