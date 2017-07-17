@@ -31,12 +31,17 @@ Follow the installation guide from Redhat
     NOTE: You may need to edit "/etc/yum.repos.d/redhat.repo" and enable "rhel-7-server-optional-rpms" if the above command does not work. Do not be tempted to use libnl-devel !
   
  2. **Download libvma source**:
+
     git clone https://github.com/Mellanox/libvma.git
+
     cd libvma
 
  3. **Build libvma and install**:
+
     ./autogen.sh
+
     ./configure --prefix=/usr --libdir=/usr/lib64
+
     make -j install
   
 
