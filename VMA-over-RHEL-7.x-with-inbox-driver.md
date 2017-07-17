@@ -40,6 +40,7 @@ Follow the installation guide from Redhat
     make -j install
   
  4. **Configure and load driver modules for ConnectX3**:
+
     echo options mlx4_core log_num_mgm_entry_size=-1 >> /etc/modprobe.d/mlnx.conf
     dracut -f
     modprobe -rv mlx4_en mlx4_ib mlx4_core
