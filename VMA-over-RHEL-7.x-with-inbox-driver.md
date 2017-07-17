@@ -85,12 +85,19 @@ Follow the installation guide from Redhat
 
 #### Supported Mellanox NICs:
 **RHEL 7.2**
-ConnectX2 – 2.9.1000 (sanity only)
-ConnectX3 – 2.34.5000
-ConnectX3-Pro – 2.34.5000
-Connect-IB – 10.100.6440
-ConnectX4 – 12.0100.6440
+
+    ConnectX2 – 2.9.1000 (sanity only)
+
+    ConnectX3 – 2.34.5000
+
+    ConnectX3-Pro – 2.34.5000
+
+    Connect-IB – 10.100.6440
+
+    ConnectX4 – 12.0100.6440
 
 **RHEL 7.3**
-Follow the link under chapter 1 [Supported HCAs Firmware Versions]
 
+  Check the release notes link under chapter 1 [Supported HCAs Firmware Versions]
+
+    [RHEL 7.3 Release Notes](http://www.mellanox.com/pdf/prod_software/Red_Hat_Enterprise_Linux_(RHEL)_7.3_Driver_Release_Notes_1.0.pdf)
