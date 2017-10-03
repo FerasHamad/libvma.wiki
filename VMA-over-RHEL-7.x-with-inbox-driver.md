@@ -96,6 +96,7 @@ Follow the installation guide from Redhat
 
 ### 5. Supported Mellanox NICs:
    **1. RHEL-7.2**
+    
     ConnectX3 – 2.34.5000
     ConnectX3-Pro – 2.34.5000
     Connect-IB – 10.100.6440
