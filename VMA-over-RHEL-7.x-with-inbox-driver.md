@@ -8,6 +8,11 @@ Follow the installation guide from Redhat
 ### 2. Verify Mellanox NIC is connected properly
  
     $ lspci | grep Mellanox
+      Output can be some thing like this:
+      15:00.0 Ethernet controller: Mellanox Technologies MT27700 Family [ConnectX-4]
+      15:00.1 Ethernet controller: Mellanox Technologies MT27700 Family [ConnectX-4]
+      1a:00.0 Ethernet controller: Mellanox Technologies MT28800 Family [ConnectX-5 Ex]
+      1a:00.1 Ethernet controller: Mellanox Technologies MT28800 Family [ConnectX-5 Ex]
 
 ### 3. Install libvma
 
