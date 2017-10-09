@@ -99,7 +99,6 @@ Follow the installation guide from Redhat
     
     ConnectX3 – 2.34.5000
     ConnectX3-Pro – 2.34.5000
-    Connect-IB – 10.100.6440
     ConnectX4 – 12.0100.6440
 
    **2. RHEL-7.3**
